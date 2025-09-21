@@ -1,0 +1,45 @@
+## Staging environment overrides
+# Set envName to 'staging' so validation knows which rules to apply.
+envName: staging
+
+# Replica count appropriate for a staging workload
+replicaCount: 2
+
+# Authentication overrides for staging
+# - By default we prefer external secret management in staging too.
+# - allowLocalInStaging: true allows developers to test with a local token when needed.
+auth:
+  enabled: true
+  # Do not create a secret in staging by default. Prefer ExternalSecrets.
+  createSecret: false
+  token: ""
+  secretName: influxdb-auth
+  # Set to true only for temporary local testing in staging. Leave false for CI runs.
+  allowLocalInStaging: true
+
+# Service settings (same as dev unless overridden)
+service:
+  portName: influx-http
+  port: 8181
+  type: ClusterIP
+  protocol: TCP
+
+# Persistent storage for staging (larger than dev)
+persistence:
+  enabled: true
+  storageClass: "standard"
+  size: "50Gi"
+  mountPath: /var/lib/influxdb
+  pvcSuffix: "-pvc"
+  volumeName: "influxdb-data"
+  accessModes:
+    - ReadWriteOnce
+
+# Resource sizing for staging
+resources:
+  limits:
+    cpu: 2
+    memory: 4Gi
+  requests:
+    cpu: 1
+    memory: 2Gi

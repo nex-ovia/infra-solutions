@@ -1,0 +1,5 @@
+apiVersion: v2
+name: influxdb
+description: InfluxDB 3 time-series database
+version: 0.1.0
+appVersion: "3.4.2-core"

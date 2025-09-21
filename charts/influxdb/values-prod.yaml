@@ -1,0 +1,43 @@
+## Production environment overrides
+# Production is treated as authoritative for secrets: local tokens are forbidden by validation.
+# Ensure your cluster injects secrets via ExternalSecrets, Vault, or other secret manager.
+envName: prod
+
+# Higher replica count for production
+replicaCount: 3
+
+# Authentication policy for production
+# - createSecret must be false and token must be empty; validation will fail otherwise.
+auth:
+  enabled: true
+  createSecret: false
+  token: ""
+  secretName: influxdb-auth
+
+# Service configuration
+service:
+  portName: influx-http
+  port: 8181
+  type: ClusterIP
+  protocol: TCP
+
+# Production-grade persistent storage and sizing
+persistence:
+  enabled: true
+  # Example: a premium storage class in cloud providers
+  storageClass: "premium"
+  size: "200Gi"
+  mountPath: /var/lib/influxdb
+  pvcSuffix: "-pvc"
+  volumeName: "influxdb-data"
+  accessModes:
+    - ReadWriteOnce
+
+# Resource sizing for production
+resources:
+  limits:
+    cpu: 4
+    memory: 8Gi
+  requests:
+    cpu: 2
+    memory: 4Gi
